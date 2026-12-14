@@ -1,0 +1,27 @@
+DOCUMENT: REST API TROUBLESHOOTING GUIDE
+
+Issue: An API request fails or returns an unexpected response.
+
+Possible Causes:
+1. Missing or invalid request fields.
+2. Authentication or authorization failure.
+3. Incorrect API endpoint.
+4. Invalid JSON structure.
+5. Server-side processing error.
+
+Investigation Steps:
+1. Verify the API endpoint and HTTP method.
+2. Check the HTTP response status code.
+3. Validate the JSON request body.
+4. Review the API response message.
+5. Check application logs for additional errors.
+
+Common HTTP Status Codes:
+400 - Bad Request
+401 - Unauthorized
+403 - Forbidden
+404 - Resource Not Found
+500 - Internal Server Error
+
+Recommended Resolution:
+Correct invalid request details or escalate server-side failures to the responsible engineering team.

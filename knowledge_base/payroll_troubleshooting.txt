@@ -1,0 +1,23 @@
+DOCUMENT: PAYROLL TROUBLESHOOTING GUIDE
+
+Issue: Employee benefit deduction is missing or incorrect.
+
+Possible Causes:
+1. Employee benefit enrollment may not be active.
+2. Payroll deduction dates may not match benefit enrollment dates.
+3. Payroll processing may not have completed.
+4. Employee deduction records may contain incorrect status values.
+
+Investigation Steps:
+1. Check the employee's benefit enrollment record.
+2. Verify the deduction start and end dates.
+3. Review the employee's Payroll Pay Profile.
+4. Check whether the relevant payroll period is processed.
+5. Review application logs for synchronization errors.
+
+Recommended Resolution:
+Correct the employee's benefit or payroll configuration after verifying the issue.
+If the problem continues, escalate to the payroll engineering team.
+
+Important:
+Never change employee payroll records without authorization.

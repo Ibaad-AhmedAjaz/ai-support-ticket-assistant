@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI-Powered Support Ticket Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1>AI-Powered Support Ticket Assistant</h1>
+            <p>Intelligent troubleshooting with human oversight</p>
+        </div>
+
+        <div id="system-status" class="system-status">
+            Checking system status...
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card" id="ticket-section">
+
+            <h2>Submit a Support Ticket</h2>
+
+            <p class="section-description">
+                Enter the issue details to generate a knowledge-based
+                troubleshooting recommendation.
+            </p>
+
+            <p class="notice">
+                Demo application. Use synthetic support tickets only.
+                Do not enter confidential or personal information.
+            </p>
+
+            <form id="ticket-form">
+
+                <div class="form-group">
+                    <label for="ticket-title">Ticket Title</label>
+
+                    <input
+                        type="text"
+                        id="ticket-title"
+                        name="title"
+                        placeholder="Example: Employee benefit deduction is missing"
+                        minlength="3"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="ticket-description">
+                        Issue Description
+                    </label>
+
+                    <textarea
+                        id="ticket-description"
+                        name="description"
+                        rows="6"
+                        minlength="10"
+                        maxlength="5000"
+                        placeholder="Describe the issue, observed behaviour and relevant details..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="ticket-priority">Priority</label>
+
+                    <select id="ticket-priority" name="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+
+                <button
+                    type="submit"
+                    id="analyze-button"
+                    class="button primary-button"
+                >
+                    Analyze Ticket
+                </button>
+
+            </form>
+
+            <div id="loading-message" class="loading-message" role="status" hidden>
+                <div class="spinner"></div>
+                <p>Analyzing ticket and retrieving relevant knowledge...</p>
+            </div>
+
+            <div id="error-message" class="error-message" role="alert" hidden></div>
+
+        </section>
+
+
+        <section class="card" id="result-section" hidden>
+
+            <div class="section-header">
+                <h2>Analysis Result</h2>
+
+                <span id="review-status" class="status-badge">
+                    Pending Review
+                </span>
+            </div>
+
+            <div class="ticket-information">
+                <strong>Ticket ID:</strong>
+                <span id="result-ticket-id"></span>
+            </div>
+
+            <h3>Troubleshooting Recommendation</h3>
+
+            <div
+                id="recommendation-output"
+                class="recommendation-output"
+            ></div>
+
+            <h3>Retrieved Knowledge Sources</h3>
+
+            <div id="knowledge-sources" class="knowledge-sources"></div>
+
+        </section>
+
+
+        <section class="card" id="review-section" hidden>
+
+            <h2>Human Review</h2>
+
+            <p class="section-description">
+                Verify the recommendation before approving it.
+                You may reject or edit the recommendation if necessary.
+            </p>
+
+            <form id="review-form">
+
+                <div class="form-group">
+                    <label for="reviewer-comment">
+                        Reviewer Comments
+                    </label>
+
+                    <textarea
+                        id="reviewer-comment"
+                        rows="4"
+                        maxlength="1000"
+                        placeholder="Enter your review comments..."
+                    ></textarea>
+                </div>
+
+                <div id="edit-section" class="form-group" hidden>
+
+                    <label for="edited-recommendation">
+                        Edited Recommendation
+                    </label>
+
+                    <textarea
+                        id="edited-recommendation"
+                        rows="10"
+                        minlength="10"
+                        maxlength="5000"
+                    ></textarea>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button
+                        type="button"
+                        id="approve-button"
+                        class="button approve-button"
+                    >
+                        Approve
+                    </button>
+
+                    <button
+                        type="button"
+                        id="reject-button"
+                        class="button reject-button"
+                    >
+                        Reject
+                    </button>
+
+                    <button
+                        type="button"
+                        id="edit-button"
+                        class="button edit-button"
+                    >
+                        Edit Recommendation
+                    </button>
+
+                    <button
+                        type="button"
+                        id="save-edit-button"
+                        class="button primary-button"
+                        hidden
+                    >
+                        Save Edited Recommendation
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div
+                id="review-message"
+                class="review-message"
+                role="status"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <section class="card" id="history-section">
+
+            <div class="section-header">
+
+                <h2>Review History</h2>
+
+                <button
+                    type="button"
+                    id="refresh-history-button"
+                    class="button secondary-button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+            <div id="review-history" class="review-history">
+                Loading review history...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="app-footer">
+
+        <p>AI-Powered Support Ticket Assistant</p>
+
+        <p>
+            Built with Python, FastAPI, Gemini, RAG,
+            ChromaDB and SQLite.
+        </p>
+
+        <p>
+            AI-generated recommendations require human verification.
+        </p>
+
+    </footer>
+
+</body>
+</html>

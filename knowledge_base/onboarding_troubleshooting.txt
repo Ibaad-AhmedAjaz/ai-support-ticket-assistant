@@ -1,0 +1,23 @@
+DOCUMENT: ONBOARDING TROUBLESHOOTING GUIDE
+
+Issue: New employees are not receiving onboarding tasks automatically.
+
+Possible Causes:
+1. Employee does not meet the task eligibility criteria.
+2. Employee status is not valid at the time of task assignment.
+3. Onboarding task configuration may be incorrect.
+4. Task generation may have failed.
+
+Investigation Steps:
+1. Check the employee's onboarding status.
+2. Review the task assignment criteria.
+3. Verify employee effective dates.
+4. Check business rule execution logs.
+5. Compare assigned tasks with expected tasks.
+
+Recommended Resolution:
+Correct the eligibility criteria after confirming the expected business rules.
+Previously missed tasks may require manual assignment.
+
+Important:
+Do not modify onboarding criteria without customer approval.
