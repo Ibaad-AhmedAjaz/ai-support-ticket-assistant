@@ -373,4 +373,4 @@ B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learn
 
 GitHub: https://github.com/Ibaad-AhmedAjaz
 
-LinkedIn: https://www.linkedin.com/in/ibaadahmed5772/
+LinkedIn: https://www.linkedin.com/in/ibaadahmed077/
